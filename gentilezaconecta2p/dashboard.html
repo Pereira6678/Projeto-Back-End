@@ -1,0 +1,225 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Gentileza Conecta</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+  <div class="container py-4">
+    <nav class="navbar navbar-expand-lg navbar-light bg-light rounded mb-4">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="index.html"><i class="fas fa-heart"></i> Gentileza Conecta</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Alternar navegação">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link" href="produtos.html">Produtos</a></li>
+            <li class="nav-item"><a class="nav-link" href="doar.html">Doar</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <div id="message" class="message mb-3"></div>
+
+    <div class="row align-items-center mb-4">
+      <div class="col-md-8">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h2 class="card-title"><i class="fas fa-user-circle"></i> Bem-vindo, <span id="userLogin">...</span></h2>
+            <p class="mb-1"><strong>Email:</strong> <span id="userEmail">...</span></p>
+            <p class="mb-0"><strong>Perfil:</strong> <span id="userType">...</span></p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 text-md-end mt-3 mt-md-0">
+        <button class="btn btn-danger" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Sair</button>
+      </div>
+    </div>
+
+    <div id="passwordSection" class="card mb-4 shadow-sm d-none">
+      <div class="card-header bg-warning text-dark">
+        <h4 class="mb-0"><i class="fas fa-key"></i> Alterar Senha</h4>
+      </div>
+      <div class="card-body">
+        <form id="changePasswordForm">
+          <div class="row g-3">
+            <div class="col-md-4">
+              <label for="oldPassword" class="form-label">Senha atual</label>
+              <input id="oldPassword" class="form-control" type="password" required>
+            </div>
+            <div class="col-md-4">
+              <label for="newPassword" class="form-label">Nova senha</label>
+              <input id="newPassword" class="form-control" type="password" required>
+            </div>
+            <div class="col-md-4 d-flex align-items-end">
+              <button class="btn btn-success w-100" type="submit"><i class="fas fa-save"></i> Atualizar senha</button>
+            </div>
+          </div>
+          <div id="passwordMessage" class="message mt-3"></div>
+        </form>
+      </div>
+    </div>
+
+    <div id="adminSection" class="d-none">
+      <div class="card mb-4 shadow-sm">
+        <div class="card-header bg-dark text-white">
+          <h3 class="mb-0"><i class="fas fa-users-cog"></i> Gestão de Usuários</h3>
+        </div>
+        <div class="card-body">
+          <div class="mb-3 d-flex flex-column flex-md-row gap-2 align-items-center">
+            <input id="userSearch" class="form-control" type="text" placeholder="Pesquisar por nome ou email" oninput="filterUsers()">
+            <button class="btn btn-outline-primary" type="button" onclick="loadAdminUsers()"><i class="fas fa-sync-alt"></i> Atualizar</button>
+            <button class="btn btn-outline-success" type="button" onclick="exportUsersPDF()"><i class="fas fa-file-pdf"></i> Exportar PDF</button>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-hover" id="adminUsersTable">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Nome</th>
+                  <th>Email</th>
+                  <th>Tipo</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mb-4 shadow-sm">
+        <div class="card-header bg-secondary text-white">
+          <h4 class="mb-0"><i class="fas fa-history"></i> Logs de Autenticação</h4>
+        </div>
+        <div class="card-body">
+          <div class="table-responsive">
+            <table class="table table-sm table-striped" id="authLogsTable">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Usuário</th>
+                  <th>Tipo de desafio</th>
+                  <th>Resultado</th>
+                  <th>Detalhe</th>
+                  <th>Data/Hora</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="partnerSection" class="d-none">
+      <div class="card mb-4 shadow-sm">
+        <div class="card-header bg-primary text-white">
+          <h3 class="mb-0"><i class="fas fa-box-open"></i> Área do Parceiro</h3>
+        </div>
+        <div class="card-body">
+          <p class="text-muted">Cadastre produtos para divulgação e acompanhe os interesses de clientes.</p>
+          <form id="createProductForm">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="productName" class="form-label">Nome do produto</label>
+                <input id="productName" class="form-control" required placeholder="Nome do produto">
+              </div>
+              <div class="col-md-6">
+                <label for="productCategory" class="form-label">Categoria</label>
+                <input id="productCategory" class="form-control" placeholder="Categoria">
+              </div>
+              <div class="col-12">
+                <label for="productDescription" class="form-label">Descrição</label>
+                <textarea id="productDescription" class="form-control" rows="3" placeholder="Descrição do produto"></textarea>
+              </div>
+              <div class="col-12 text-end">
+                <button class="btn btn-success" type="submit"><i class="fas fa-plus-circle"></i> Cadastrar produto</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="card mb-4 shadow-sm">
+        <div class="card-header">
+          <h4 class="mb-0"><i class="fas fa-list"></i> Produtos cadastrados</h4>
+        </div>
+        <div class="card-body">
+          <div class="table-responsive">
+            <table class="table table-striped" id="partnerItemsTable">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Produto</th>
+                  <th>Categoria</th>
+                  <th>Status</th>
+                  <th>Criado em</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mb-4 shadow-sm">
+        <div class="card-header bg-secondary text-white">
+          <h4 class="mb-0"><i class="fas fa-envelope-open-text"></i> Interesses recebidos</h4>
+        </div>
+        <div class="card-body">
+          <div class="table-responsive">
+            <table class="table table-hover" id="partnerRequestsTable">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Cliente</th>
+                  <th>Produto</th>
+                  <th>Mensagem</th>
+                  <th>Status</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="clientSection" class="d-none">
+      <div class="card mb-4 shadow-sm">
+        <div class="card-header bg-success text-white">
+          <h3 class="mb-0"><i class="fas fa-comments"></i> Seus interesses</h3>
+        </div>
+        <div class="card-body">
+          <p class="text-muted">Veja todas as suas solicitações de interesse em produtos.</p>
+          <div class="table-responsive">
+            <table class="table table-striped" id="clientRequestsTable">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Produto</th>
+                  <th>Mensagem</th>
+                  <th>Status</th>
+                  <th>Criado em</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="js/accessibility.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-q2BurnW6h0bqbfMQIbyGVeaK8O9GzalGg/XNBQjWroT+6rPse1AW2cwa3ukMZ8QK" crossorigin="anonymous"></script>
+</body>
+</html>

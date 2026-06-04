@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Gentileza Conecta</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    body.high-contrast {
+      background: #000 !important;
+      color: #fff !important;
+    }
+    body.high-contrast .card {
+      background: #1a1a1a !important;
+      color: #fff !important;
+      border: 2px solid #fff !important;
+    }
+    body.high-contrast .table {
+      color: #fff !important;
+    }
+    body.high-contrast .btn {
+      border: 2px solid !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="container py-4">
+    <nav class="navbar navbar-expand-lg navbar-light bg-light rounded mb-4">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="index.html"><i class="fas fa-heart"></i> Gentileza Conecta</a>
+      </div>
+    </nav>
+
+    <div class="row align-items-center mb-4">
+      <div class="col-md-8">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h2 class="card-title"><i class="fas fa-user-circle"></i> Bem-vindo, <span id="userLogin">Admin Master</span></h2>
+            <p class="mb-1"><strong>Email:</strong> <span id="userEmail">admin@gentilezaconecta.com</span></p>
+            <p class="mb-0"><strong>Perfil:</strong> <span id="userType">Master</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="adminSection" class="">
+      <div class="card mb-4 shadow-sm">
+        <div class="card-header bg-dark text-white">
+          <h3 class="mb-0"><i class="fas fa-users-cog"></i> Gestão de Usuários</h3>
+        </div>
+        <div class="card-body">
+          <div class="mb-3 d-flex flex-column flex-md-row gap-2 align-items-center">
+            <input id="userSearch" class="form-control" type="text" placeholder="Pesquisar por nome ou email">
+            <button class="btn btn-outline-primary" type="button"><i class="fas fa-sync-alt"></i> Atualizar</button>
+            <button class="btn btn-outline-success" type="button" onclick="alert('Gerando PDF dos usuários...')"><i class="fas fa-file-pdf"></i> Exportar PDF</button>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-hover" id="adminUsersTable">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Nome</th>
+                  <th>Email</th>
+                  <th>Tipo</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1</td>
+                  <td>João Silva</td>
+                  <td>joao@example.com</td>
+                  <td>Cliente</td>
+                  <td><button class="btn btn-sm btn-outline-secondary">Ver</button></td>
+                </tr>
+                <tr>
+                  <td>2</td>
+                  <td>Maria Santos</td>
+                  <td>maria@example.com</td>
+                  <td>Parceiro</td>
+                  <td><button class="btn btn-sm btn-outline-secondary">Ver</button></td>
+                </tr>
+                <tr>
+                  <td>3</td>
+                  <td>Carlos Costa</td>
+                  <td>carlos@example.com</td>
+                  <td>Master</td>
+                  <td><button class="btn btn-sm btn-outline-secondary">Ver</button></td>
+                </tr>
+                <tr>
+                  <td>4</td>
+                  <td>Ana Pereira</td>
+                  <td>ana@example.com</td>
+                  <td>Cliente</td>
+                  <td><button class="btn btn-sm btn-outline-secondary">Ver</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="position: fixed; bottom: 20px; right: 20px; background: white; padding: 15px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); z-index: 1000;">
+    <div style="display: flex; gap: 10px; flex-direction: column;">
+      <button class="btn btn-sm btn-outline-secondary" onclick="decreaseFontSize()">A−</button>
+      <span style="font-size: 12px; text-align: center;">Tamanho</span>
+      <button class="btn btn-sm btn-outline-secondary" onclick="increaseFontSize()">A+</button>
+    </div>
+    <button class="btn btn-sm btn-dark mt-2 w-100" onclick="toggleContrast()">Alto Contraste</button>
+    <button class="btn btn-sm btn-light mt-2 w-100" onclick="resetAccessibility()">Restaurar</button>
+  </div>
+
+  <script>
+    let fontMultiplier = 1;
+    let highContrast = false;
+
+    function increaseFontSize() {
+      fontMultiplier += 0.2;
+      document.body.style.fontSize = (16 * fontMultiplier) + 'px';
+    }
+
+    function decreaseFontSize() {
+      fontMultiplier -= 0.2;
+      document.body.style.fontSize = (16 * fontMultiplier) + 'px';
+    }
+
+    function toggleContrast() {
+      highContrast = !highContrast;
+      document.body.classList.toggle('high-contrast', highContrast);
+    }
+
+    function resetAccessibility() {
+      fontMultiplier = 1;
+      highContrast = false;
+      document.body.style.fontSize = '16px';
+      document.body.classList.remove('high-contrast');
+    }
+  </script>
+</body>
+</html>

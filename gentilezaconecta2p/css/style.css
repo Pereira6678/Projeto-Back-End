@@ -1,0 +1,228 @@
+﻿/* style.css */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* Variáveis de temas */
+:root {
+  --primary-color: #667eea;
+  --secondary-color: #764ba2;
+  --text-primary: #333;
+  --text-secondary: #666;
+  --bg-primary: #fff;
+  --bg-secondary: #f8f9fa;
+  --border-color: #e0e0e0;
+  --accent-color: #FF6B6B;
+}
+
+/* Modo de alto contraste */
+body.high-contrast {
+  --primary-color: #000;
+  --secondary-color: #000;
+  --text-primary: #000;
+  --text-secondary: #000;
+  --bg-primary: #fff;
+  --bg-secondary: #ffff00;
+  --border-color: #000;
+  --accent-color: #000;
+}
+
+body.high-contrast {
+  background: #fff !important;
+  color: #000 !important;
+}
+
+body.high-contrast .container {
+  background: #fff !important;
+  border: 3px solid #000 !important;
+}
+
+body.high-contrast .btn {
+  background: #000 !important;
+  color: #fff !important;
+  border: 2px solid #000 !important;
+}
+
+body.high-contrast .form input,
+body.high-contrast .form select,
+body.high-contrast .form textarea {
+  border: 2px solid #000 !important;
+  background: #fff !important;
+  color: #000 !important;
+}
+
+body { 
+  font-family: 'Poppins', sans-serif; 
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%); 
+  color: var(--text-primary); 
+  margin: 0; 
+  padding: 0; 
+  min-height: 100vh; 
+}
+
+.container { 
+  max-width: 1200px; 
+  margin: 40px auto; 
+  padding: 30px; 
+  background: rgba(255, 255, 255, 0.95); 
+  border-radius: 20px; 
+  box-shadow: 0 20px 40px rgba(0,0,0,0.1); 
+  backdrop-filter: blur(10px); 
+}
+
+.header { 
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center; 
+  gap: 20px; 
+  flex-wrap: wrap; 
+  margin-bottom: 30px; 
+}
+
+.btn { 
+  padding: 12px 24px; 
+  background: linear-gradient(45deg, var(--accent-color), #4ECDC4); 
+  color: #fff; 
+  border: none; 
+  border-radius: 50px; 
+  cursor: pointer; 
+  text-decoration: none; 
+  display: inline-flex; 
+  align-items: center; 
+  justify-content: center; 
+  font-weight: 500; 
+  transition: all 0.3s ease; 
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2); 
+}
+
+.btn:hover { 
+  transform: translateY(-2px); 
+  box-shadow: 0 8px 25px rgba(0,0,0,0.3); 
+}
+
+.grid { 
+  display: flex; 
+  gap: 30px; 
+  flex-wrap: wrap; 
+}
+
+.col { 
+  flex: 1; 
+  min-width: 280px; 
+  padding: 20px; 
+  background: rgba(255, 255, 255, 0.8); 
+  border-radius: 15px; 
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1); 
+  transition: transform 0.3s ease; 
+}
+
+.col:hover { 
+  transform: translateY(-5px); 
+}
+
+.table { 
+  width: 100%; 
+  border-collapse: collapse; 
+  margin-top: 20px; 
+}
+
+.table th, .table td { 
+  border: 1px solid var(--border-color); 
+  padding: 12px; 
+  text-align: left; 
+}
+
+.table th { 
+  background: var(--bg-secondary); 
+  font-weight: 600; 
+}
+
+.form input, .form select, .form textarea { 
+  width: 100%; 
+  padding: 12px; 
+  margin: 8px 0; 
+  border-radius: 10px; 
+  border: 2px solid var(--border-color); 
+  transition: border-color 0.3s ease; 
+  font-size: inherit;
+}
+
+.form input:focus, .form select:focus, .form textarea:focus { 
+  border-color: var(--primary-color); 
+  outline: none; 
+}
+
+.small { 
+  font-size: 0.9rem; 
+  color: var(--text-secondary); 
+}
+
+.form { 
+  display: flex; 
+  flex-direction: column; 
+  gap: 20px; 
+}
+
+.form-group { 
+  display: flex; 
+  flex-direction: column; 
+  gap: 8px; 
+}
+
+.message {
+  padding: 15px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.message.error {
+  background: #fee;
+  color: #c33;
+}
+
+/* Ferramentas de acessibilidade */
+.accessibility-toolbar {
+  position: fixed;
+  top: 8px;
+  right: 8px;
+  background: #fff;
+  padding: 4px;
+  border-radius: 8px;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.08);
+  z-index: 1000;
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  max-width: 200px;
+}
+
+.accessibility-toolbar button {
+  padding: 2px 5px;
+  background: #667eea;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.64rem;
+  line-height: 1.1;
+  min-height: 24px;
+  transition: background 0.3s ease;
+}
+
+.accessibility-toolbar button:hover {
+  background: #5b6dd5;
+}
+
+.font-size-control {
+  display: flex;
+  gap: 3px;
+  align-items: center;
+}
+
+.font-size-control span {
+  font-size: 0.68rem;
+}
+
+.font-size-control button {
+  padding: 2px 5px;
+  min-width: 26px;
+  font-size: 0.68rem;
+}

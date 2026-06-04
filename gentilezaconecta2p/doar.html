@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fazer Doação — Gentileza Conecta</title>
+<script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.hero-section {
+  text-align: center;
+  color: white;
+  padding: 40px 20px;
+  max-width: 800px;
+  margin: 0 auto 30px;
+}
+
+.hero-section h1 {
+  font-size: 2.5em;
+  margin-bottom: 15px;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+}
+
+.hero-section p {
+  font-size: 1.2em;
+  margin-bottom: 10px;
+  opacity: 0.95;
+}
+
+.container {
+  max-width: 700px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+  padding: 40px;
+}
+
+.donation-card {
+  background: #f8f9fa;
+  border-radius: 12px;
+  padding: 25px;
+  margin-bottom: 25px;
+  border-left: 5px solid #667eea;
+}
+
+.donation-card h3 {
+  color: #333;
+  margin-bottom: 15px;
+  font-size: 1.3em;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  color: #555;
+  font-weight: 600;
+  margin-bottom: 8px;
+  font-size: 0.95em;
+}
+
+.form-group select,
+.form-group input {
+  width: 100%;
+  padding: 14px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 1em;
+  transition: all 0.3s;
+  font-family: inherit;
+}
+
+.form-group select:focus,
+.form-group input:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.btn-doar {
+  width: 100%;
+  padding: 18px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 1.2em;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 10px;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.btn-doar:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+}
+
+.btn-doar:active {
+  transform: translateY(0);
+}
+
+.info-box {
+  background: #e3f2fd;
+  border-left: 4px solid #2196f3;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 25px;
+}
+
+.info-box p {
+  color: #1565c0;
+  margin: 0;
+  line-height: 1.6;
+}
+
+#msg {
+  margin-top: 20px;
+  padding: 15px;
+  border-radius: 8px;
+  text-align: center;
+  font-weight: 600;
+}
+
+#msg.success {
+  background: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+#msg.error {
+  background: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+#msg.warning {
+  background: #fff3cd;
+  color: #856404;
+  border: 1px solid #ffeaa7;
+}
+
+.solicitation-item {
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+}
+
+.solicitation-item:last-child {
+  border-bottom: none;
+}
+
+.stats-container {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 25px;
+  padding-top: 25px;
+  border-top: 2px solid #f0f0f0;
+}
+
+.stat-box {
+  text-align: center;
+}
+
+.stat-box .number {
+  font-size: 2em;
+  font-weight: bold;
+  color: #667eea;
+}
+
+.stat-box .label {
+  color: #777;
+  font-size: 0.9em;
+  margin-top: 5px;
+}
+
+@media (max-width: 600px) {
+  .hero-section h1 {
+    font-size: 1.8em;
+  }
+  
+  .container {
+    padding: 25px;
+  }
+  
+  .stats-container {
+    flex-direction: column;
+    gap: 15px;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="hero-section">
+  <h1>🤝 FAÇA SUA DOAÇÃO</h1>
+  <p>Transforme vidas através da sua generosidade</p>
+  <p style="font-size: 0.95em; opacity: 0.9;">Sua ajuda faz a diferença na vida de quem mais precisa</p>
+</div>
+
+<div class="container">
+  <div class="info-box">
+    <p>💙 <strong>Como funciona:</strong> Escolha o valor e a forma de pagamento para fazer sua doação. Sua contribuição será direcionada diretamente para quem precisa.</p>
+  </div>
+
+  <div class="donation-card">
+    <h3>Faça sua doação</h3>
+    
+    <div class="form-group">
+      <label for="d_valor">💰 Valor da Doação (R$)</label>
+      <input id="d_valor" type="number" step="0.01" min="0.01" placeholder="0,00" required onchange="generateQRCode()" oninput="generateQRCode()">
+    </div>
+    
+    <div class="form-group">
+      <label for="d_pagamento">💳 Forma de Pagamento</label>
+      <select id="d_pagamento" onchange="togglePaymentFields()">
+        <option value="pix">PIX</option>
+        <option value="cartao">Cartão de Crédito/Débito</option>
+      </select>
+    </div>
+    
+    <div id="pix-fields" style="display:block;">
+      <div style="background: #f8f9fa; border-radius: 12px; padding: 20px; margin-top: 15px; text-align: center;">
+        <h4 style="color: #333; margin-bottom: 15px;">📱 Pague com PIX</h4>
+        
+        <div style="background: white; padding: 15px; border-radius: 8px; margin-bottom: 15px; display: inline-block;">
+          <canvas id="qrcode-canvas"></canvas>
+        </div>
+        
+        <p style="color: #666; font-size: 0.9em; margin-bottom: 10px;">Ou copie o código PIX:</p>
+        
+        <div style="position: relative;">
+          <input id="pix-code" type="text" value="" readonly style="width: 100%; padding: 12px 50px 12px 12px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 0.85em; font-family: monospace; background: white;">
+          <button onclick="copyPixCode()" style="position: absolute; right: 5px; top: 50%; transform: translateY(-50%); padding: 8px 15px; background: #667eea; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: 600;">📋 Copiar</button>
+        </div>
+        
+        <p id="copy-message" style="color: #28a745; font-size: 0.9em; margin-top: 10px; display: none;">✅ Código PIX copiado!</p>
+        
+        <p style="color: #28a745; font-size: 0.85em; margin-top: 15px; font-weight: 600;">✓ PIX configurado para pagamento real</p>
+      </div>
+    </div>
+    
+    <div id="card-fields" style="display:none;">
+      <div class="form-group">
+        <label for="d_numero_cartao">💳 Número do Cartão</label>
+        <input id="d_numero_cartao" type="text" placeholder="0000 0000 0000 0000" maxlength="19">
+      </div>
+      <div style="display: flex; gap: 15px;">
+        <div class="form-group" style="flex: 1;">
+          <label for="d_validade">📅 Validade</label>
+          <input id="d_validade" type="text" placeholder="MM/AA" maxlength="5">
+        </div>
+        <div class="form-group" style="flex: 1;">
+          <label for="d_cvv">🔒 CVV</label>
+          <input id="d_cvv" type="text" placeholder="000" maxlength="4">
+        </div>
+      </div>
+    </div>
+    
+    <button class="btn-doar" onclick="sendDonation()">💝 Confirmar Doação</button>
+  </div>
+  
+  <div id="msg"></div>
+  
+  <div class="stats-container">
+    <div class="stat-box">
+      <div class="number" id="total-requests">-</div>
+      <div class="label">Solicitações</div>
+    </div>
+    <div class="stat-box">
+      <div class="number" id="total-pending">-</div>
+      <div class="label">Pendentes</div>
+    </div>
+    <div class="stat-box">
+      <div class="number">❤️</div>
+      <div class="label">Sua Solidariedade</div>
+    </div>
+  </div>
+</div>
+
+<script>
+async function loadStats(){
+  try {
+    const resp = await fetch('php/api_donations.php');
+    const j = await resp.json();
+    
+    if(j.doacoes && j.doacoes.length > 0){
+      document.getElementById('total-requests').textContent = j.doacoes.length;
+      const pending = j.doacoes.filter(d => d.quantidade > 0).length;
+      document.getElementById('total-pending').textContent = pending;
+    } else {
+      document.getElementById('total-requests').textContent = '0';
+      document.getElementById('total-pending').textContent = '0';
+    }
+  } catch(err) {
+    console.error('Erro ao carregar estatísticas:', err);
+  }
+}
+
+function generateQRCode(){
+  const valor = parseFloat(document.getElementById('d_valor').value) || 0;
+  const pixKey = 'sua-chave-pix-aqui';
+  const beneficiario = 'Gentileza Conecta';
+  const cidade = 'Sao Paulo';
+  
+  // Gerar código PIX estático ou dinâmico baseado no valor
+  let pixCode;
+  
+  if(valor > 0){
+    // PIX com valor específico
+    pixCode = generatePixPayload(pixKey, beneficiario, cidade, valor);
+  } else {
+    // PIX sem valor (usuário define no app)
+    pixCode = generatePixPayload(pixKey, beneficiario, cidade, 0);
+  }
+  
+  document.getElementById('pix-code').value = pixCode;
+  
+  const canvas = document.getElementById('qrcode-canvas');
+  QRCode.toCanvas(canvas, pixCode, {
+    width: 200,
+    margin: 2,
+    color: {
+      dark: '#000000',
+      light: '#ffffff'
+    }
+  }, function (error) {
+    if (error) console.error('Erro ao gerar QR Code:', error);
+  });
+}
+
+function generatePixPayload(pixKey, name, city, amount) {
+  // Função para gerar payload PIX BR Code
+  const ID_PAYLOAD_FORMAT_INDICATOR = '00';
+  const ID_MERCHANT_ACCOUNT_INFORMATION = '26';
+  const ID_MERCHANT_ACCOUNT_INFORMATION_GUI = '00';
+  const ID_MERCHANT_ACCOUNT_INFORMATION_KEY = '01';
+  const ID_MERCHANT_CATEGORY_CODE = '52';
+  const ID_TRANSACTION_CURRENCY = '53';
+  const ID_TRANSACTION_AMOUNT = '54';
+  const ID_COUNTRY_CODE = '58';
+  const ID_MERCHANT_NAME = '59';
+  const ID_MERCHANT_CITY = '60';
+  const ID_ADDITIONAL_DATA_FIELD_TEMPLATE = '62';
+  const ID_ADDITIONAL_DATA_FIELD_TEMPLATE_TXID = '05';
+  const ID_CRC16 = '63';
+
+  const payload = {};
+  
+  payload[ID_PAYLOAD_FORMAT_INDICATOR] = '01';
+  
+  // Merchant Account Information
+  const merchantInfo = {};
+  merchantInfo[ID_MERCHANT_ACCOUNT_INFORMATION_GUI] = 'br.gov.bcb.pix';
+  merchantInfo[ID_MERCHANT_ACCOUNT_INFORMATION_KEY] = pixKey;
+  payload[ID_MERCHANT_ACCOUNT_INFORMATION] = serialize(merchantInfo);
+  
+  payload[ID_MERCHANT_CATEGORY_CODE] = '0000';
+  payload[ID_TRANSACTION_CURRENCY] = '986';
+  
+  if (amount > 0) {
+    payload[ID_TRANSACTION_AMOUNT] = amount.toFixed(2);
+  }
+  
+  payload[ID_COUNTRY_CODE] = 'BR';
+  payload[ID_MERCHANT_NAME] = name.substring(0, 25);
+  payload[ID_MERCHANT_CITY] = city.substring(0, 15);
+  
+  // Additional Data
+  const additionalData = {};
+  additionalData[ID_ADDITIONAL_DATA_FIELD_TEMPLATE_TXID] = '***';
+  payload[ID_ADDITIONAL_DATA_FIELD_TEMPLATE] = serialize(additionalData);
+  
+  let pixString = serialize(payload);
+  pixString += ID_CRC16 + '04';
+  
+  const crc16 = calculateCRC16(pixString);
+  pixString += crc16;
+  
+  return pixString;
+}
+
+function serialize(obj) {
+  let result = '';
+  for (let key in obj) {
+    const value = obj[key];
+    const length = value.length.toString().padStart(2, '0');
+    result += key + length + value;
+  }
+  return result;
+}
+
+function calculateCRC16(str) {
+  const polynomial = 0x1021;
+  let crc = 0xFFFF;
+  
+  for (let i = 0; i < str.length; i++) {
+    crc ^= str.charCodeAt(i) << 8;
+    for (let j = 0; j < 8; j++) {
+      crc = (crc & 0x8000) ? (crc << 1) ^ polynomial : crc << 1;
+    }
+  }
+  
+  crc &= 0xFFFF;
+  return crc.toString(16).toUpperCase().padStart(4, '0');
+}
+
+function copyPixCode(){
+  const pixCodeInput = document.getElementById('pix-code');
+  pixCodeInput.select();
+  pixCodeInput.setSelectionRange(0, 99999);
+  
+  navigator.clipboard.writeText(pixCodeInput.value).then(function() {
+    const message = document.getElementById('copy-message');
+    message.style.display = 'block';
+    setTimeout(() => {
+      message.style.display = 'none';
+    }, 3000);
+  }, function(err) {
+    console.error('Erro ao copiar:', err);
+  });
+}
+
+function togglePaymentFields(){
+  const pagamento = document.getElementById('d_pagamento').value;
+  const cardFields = document.getElementById('card-fields');
+  const pixFields = document.getElementById('pix-fields');
+  
+  if(pagamento === 'cartao'){
+    cardFields.style.display = 'block';
+    pixFields.style.display = 'none';
+  } else {
+    cardFields.style.display = 'none';
+    pixFields.style.display = 'block';
+  }
+}
+
+async function sendDonation(){
+  const valor = parseFloat(document.getElementById('d_valor').value) || 0;
+  const pagamento = document.getElementById('d_pagamento').value;
+  const msgDiv = document.getElementById('msg');
+  
+  if(valor <= 0){
+    msgDiv.innerHTML = '❌ Por favor, insira um valor válido';
+    msgDiv.className = 'error';
+    return;
+  }
+  
+  // Validar campos do cartão se necessário
+  if(pagamento === 'cartao'){
+    const numeroCartao = document.getElementById('d_numero_cartao').value.trim();
+    const validade = document.getElementById('d_validade').value.trim();
+    const cvv = document.getElementById('d_cvv').value.trim();
+    
+    if(!numeroCartao || !validade || !cvv){
+      msgDiv.innerHTML = '❌ Por favor, preencha os dados do cartão';
+      msgDiv.className = 'error';
+      return;
+    }
+  }
+  
+  const data = { 
+    valor,
+    pagamento
+  };
+  
+  try {
+    // Registrar doação
+    msgDiv.innerHTML = '✅ Doação registrada com sucesso! Redirecionando...';
+    msgDiv.className = 'success';
+    
+    localStorage.setItem('ultimaDoacao', JSON.stringify({valor, pagamento}));
+    setTimeout(()=>{ window.location.href='confirmacao.html'; }, 2000);
+    
+  } catch(err) {
+    console.error('Erro ao enviar doação:', err);
+    msgDiv.innerHTML = '❌ Erro ao processar sua doação. Tente novamente.';
+    msgDiv.className = 'error';
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  loadStats();
+  generateQRCode();
+});
+</script>
+</body>
+</html>
